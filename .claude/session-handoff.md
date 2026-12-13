@@ -1,3 +1,22 @@
+# Session Handoff — 2026-12-13 — "Games quit" leaderboard tab
+
+## State when this session ended
+- **Shipped, live:** T-039 "Games quit" tab on the `/minecraft` leaderboard (PR #51, merged to `main` at `d4f7d9b`, then `docs: T-039 shipped`). Production serves real counts for all 12 players (1–165), checked via the git-main Vercel URL. Luis has not yet looked at luisaruiz.xyz/minecraft on his phone.
+- `main` clean, no open PRs, nothing in "Now".
+- **Open, waiting on others:** T-038 Spectrum block (Luis's recategorization request, filed 2026-11-23, no answer yet); T-028 step 5 TypeScript 7 (ts-jest 29.4.15 still peers `typescript <7`, checked 2026-12-13).
+- **Suggested next:** review the `npm audit` warnings (40, none critical, not a task yet). Report first; dependency upgrades need Luis's yes.
+
+## Things to know next time
+- Games quit = vanilla `minecraft:custom` → `minecraft:leave_game`. It counts every disconnect, normal log-outs included, not only rage quits.
+- New leaderboard stats touch 7 files: `scripts/orbis-stats.py` + `test_orbis_stats.py`, `lib/minecraft.ts`, `lib/sanity-queries.ts` (use `coalesce(field, 0)` so old docs don't break), `sanity/schemaTypes/minecraftStats.ts`, `components/Leaderboard.tsx` + its test. Then scp the script to the box.
+- Orbis box: the new script is live, old copy at `~/orbis-stats/orbis-stats.py.bak-2026-12-13`. Cron runs it every **5** min (crontab checked), not 15.
+- The site caches Sanity data 60 s (`lib/sanity.ts`), so a fresh push shows up a minute or two later.
+- Integration tests need a running server: `npm run build`, then `next start -p 3100` with a dummy `RESEND_API_KEY`, and `TEST_BASE_URL=http://localhost:3100`. After `TaskStop`, kill the leftover node process on port 3100 by PID.
+- Before starting a task, `git switch main` and pull first. This session began on the stale, already-merged `task/T-038-spectrum-notes` branch.
+- Left uncommitted on purpose: `graphify-out/` (graph rebuild state) and the deleted `.claude/settings.json`.
+
+---
+
 # Session Handoff — 2026-11-17 — Orbis leaderboard, compliance, whitelist requests
 
 ## State when this session ended
