@@ -24,12 +24,13 @@ jest.mock("framer-motion", () => {
 
 import Leaderboard, { updatedLabel, type LeaderboardPlayer } from "@/components/Leaderboard";
 
-const p = (name: string, hours: number, deaths: number, km: number): LeaderboardPlayer => ({
+const p = (name: string, hours: number, deaths: number, km: number, gamesQuit = 0): LeaderboardPlayer => ({
   uuid: `${name}-uuid`,
   name,
   playTime: hours * 72000,
   deaths,
   mobKills: 0,
+  gamesQuit,
   blocksMined: 1234,
   distanceCm: km * 100000,
   skin: null,
@@ -61,6 +62,15 @@ describe("Leaderboard", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Blocks mined" }));
     expect(screen.getAllByText("1,234")).toHaveLength(3);
+  });
+
+  it("ranks by games quit on its tab", () => {
+    const quitters = [p("Red_1901", 1, 0, 0, 98), p("professorsquidd", 1, 0, 0, 1165), p("Sprtan361", 1, 0, 0, 4)];
+    render(<Leaderboard players={quitters} updatedAt="2026-11-17T20:00:00Z" />);
+    fireEvent.click(screen.getByRole("button", { name: "Games quit" }));
+    expect(names()).toEqual(["professorsquidd", "Red_1901", "Sprtan361"]);
+    expect(screen.getByText("1,165")).toBeInTheDocument();
+    expect(crownRow()).toHaveTextContent("professorsquidd");
   });
 
   it("shows only the top 10", () => {

@@ -14,6 +14,7 @@ const TABS: { key: StatKey; label: string; format: (v: number) => string }[] = [
   { key: "playTime", label: "Playtime", format: (v) => `${(v / 72000).toFixed(1)} h` }, // 72000 ticks = 1 h
   { key: "deaths", label: "Deaths", format: count },
   { key: "mobKills", label: "Mob kills", format: count },
+  { key: "gamesQuit", label: "Games quit", format: count },
   { key: "blocksMined", label: "Blocks mined", format: count },
   { key: "distanceCm", label: "Distance", format: (v) => `${(v / 100000).toFixed(1)} km` },
 ];

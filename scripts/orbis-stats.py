@@ -34,13 +34,14 @@ DOC_ID = "minecraftStats"
 
 
 def summarize(stats: dict) -> dict:
-    """The five leaderboard numbers from one player's stats file, in raw game units."""
+    """The six leaderboard numbers from one player's stats file, in raw game units."""
     s = stats.get("stats", {})
     custom = s.get("minecraft:custom", {})
     return {
         "playTime": custom.get("minecraft:play_time", 0),
         "deaths": custom.get("minecraft:deaths", 0),
         "mobKills": custom.get("minecraft:mob_kills", 0),
+        "gamesQuit": custom.get("minecraft:leave_game", 0),  # every disconnect, normal log-outs included
         "blocksMined": sum(s.get("minecraft:mined", {}).values()),
         # every way of travelling (walk, sprint, swim, fly, boat, horse...) except falling
         "distanceCm": sum(

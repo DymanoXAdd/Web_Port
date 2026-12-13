@@ -6,6 +6,7 @@ Stage: production · Updated: 2026-11-15
      update the registry row in the workspace CLAUDE.md in the same turn. -->
 
 ## Now
+- [ ] T-039 `/minecraft` leaderboard: new "Games quit" tab. Already recorded on the server: vanilla `minecraft:custom` → `minecraft:leave_game` in `world/players/stats/<uuid>.json` (checked 2026-12-13: all 12 players have it, 1–165). It counts every disconnect, including normal log-outs. Luis said yes 2026-12-13; built on `task/T-039-games-quit`. Query uses `coalesce(gamesQuit, 0)` so the tab shows 0s, not a crash, until the server script's next run. Changes: add `gamesQuit` to `scripts/orbis-stats.py` + `test_orbis_stats.py`, `lib/minecraft.ts` type, `lib/sanity-queries.ts` projection, `sanity/schemaTypes/minecraftStats.ts` (one field), `components/Leaderboard.tsx` tab + `Leaderboard.test.tsx`; then scp the script to the box. No new data category, so `/privacy` ("game stats") stays true
 
 ## Shipped 2026-11-17 (T-037)
 - [x] T-037 Orbis whitelist + "request to join" on `/minecraft` (D-009). Whitelist on with 8 players (no tunestay/Kivl), RCON on, server restarted 22:55 (OptimusPrime868 got disconnected; world saved). Script approves over RCON, cron every 5 min; approval tested live by Claude, request + deny tested by Luis on the preview. `SANITY_WRITE_TOKEN` in Vercel Production + Preview (first set Production-only, which broke the preview). Merged as PR #45

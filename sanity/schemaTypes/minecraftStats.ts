@@ -24,6 +24,7 @@ export const minecraftStatsType = defineType({
             defineField({name: 'playTime', title: 'Play time (ticks)', type: 'number'}),
             defineField({name: 'deaths', type: 'number'}),
             defineField({name: 'mobKills', type: 'number'}),
+            defineField({name: 'gamesQuit', title: 'Games quit', type: 'number'}),
             defineField({name: 'blocksMined', type: 'number'}),
             defineField({name: 'distanceCm', title: 'Distance (cm)', type: 'number'}),
           ],

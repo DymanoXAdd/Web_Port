@@ -28,7 +28,7 @@ class BuildDocument(unittest.TestCase):
             stats.mkdir(parents=True)
             (stats / f"{A}.json").write_text(json.dumps({"stats": {
                 "minecraft:custom": {
-                    "minecraft:play_time": 72000, "minecraft:deaths": 3, "minecraft:mob_kills": 9,
+                    "minecraft:play_time": 72000, "minecraft:deaths": 3, "minecraft:mob_kills": 9, "minecraft:leave_game": 4,
                     "minecraft:walk_one_cm": 1000, "minecraft:aviate_one_cm": 500, "minecraft:fall_one_cm": 99999,
                 },
                 "minecraft:mined": {"minecraft:stone": 10, "minecraft:dirt": 5},
@@ -44,7 +44,7 @@ class BuildDocument(unittest.TestCase):
         self.assertEqual(doc["updatedAt"], "2026-11-17T20:00:00+00:00")
         self.assertEqual(doc["players"], [{
             "_key": A, "uuid": A, "name": "squid", "playTime": 72000, "deaths": 3,
-            "mobKills": 9, "blocksMined": 15, "distanceCm": 1500,
+            "mobKills": 9, "gamesQuit": 4, "blocksMined": 15, "distanceCm": 1500,
         }])
 
 

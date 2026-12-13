@@ -70,7 +70,7 @@ export const projectsQuery = `
 export const minecraftStatsQuery = `
   *[_id == "minecraftStats"][0]{
     updatedAt,
-    players[]{ uuid, name, playTime, deaths, mobKills, blocksMined, distanceCm }
+    players[]{ uuid, name, playTime, deaths, mobKills, "gamesQuit": coalesce(gamesQuit, 0), blocksMined, distanceCm }
   }
 `;
 
