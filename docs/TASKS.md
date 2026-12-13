@@ -1,12 +1,14 @@
 # Tasks — portfolio-website
 
-Stage: production · Updated: 2026-11-15
+Stage: production · Updated: 2026-12-13
 
 <!-- IDs never get reused. "Now" holds at most 3 tasks. When a task changes state,
      update the registry row in the workspace CLAUDE.md in the same turn. -->
 
 ## Now
-- [ ] T-039 `/minecraft` leaderboard: new "Games quit" tab. Already recorded on the server: vanilla `minecraft:custom` → `minecraft:leave_game` in `world/players/stats/<uuid>.json` (checked 2026-12-13: all 12 players have it, 1–165). It counts every disconnect, including normal log-outs. Luis said yes 2026-12-13; built on `task/T-039-games-quit`. Query uses `coalesce(gamesQuit, 0)` so the tab shows 0s, not a crash, until the server script's next run. Changes: add `gamesQuit` to `scripts/orbis-stats.py` + `test_orbis_stats.py`, `lib/minecraft.ts` type, `lib/sanity-queries.ts` projection, `sanity/schemaTypes/minecraftStats.ts` (one field), `components/Leaderboard.tsx` tab + `Leaderboard.test.tsx`; then scp the script to the box. No new data category, so `/privacy` ("game stats") stays true
+
+## Shipped 2026-12-13 (T-039)
+- [x] T-039 `/minecraft` leaderboard "Games quit" tab. Data was already on the server: vanilla `minecraft:custom` → `minecraft:leave_game` (counts every disconnect, normal log-outs included). `gamesQuit` added to `scripts/orbis-stats.py` (copied to the box, old copy at `~/orbis-stats/orbis-stats.py.bak-2026-12-13`), type, query (`coalesce(gamesQuit, 0)`), schema (one read-only field), Leaderboard tab. Tests: `Leaderboard.test.tsx` "ranks by games quit on its tab", `test_orbis_stats.py`. `/privacy` ("game stats") still true. Merged as PR #51
 
 ## Shipped 2026-11-17 (T-037)
 - [x] T-037 Orbis whitelist + "request to join" on `/minecraft` (D-009). Whitelist on with 8 players (no tunestay/Kivl), RCON on, server restarted 22:55 (OptimusPrime868 got disconnected; world saved). Script approves over RCON, cron every 5 min; approval tested live by Claude, request + deny tested by Luis on the preview. `SANITY_WRITE_TOKEN` in Vercel Production + Preview (first set Production-only, which broke the preview). Merged as PR #45
