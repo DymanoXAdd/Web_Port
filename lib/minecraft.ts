@@ -12,6 +12,7 @@ export type PlayerStats = {
   playTime: number; // ticks, 20 per second
   deaths: number;
   mobKills: number;
+  gamesQuit: number; // every disconnect, normal log-outs included
   blocksMined: number;
   distanceCm: number;
 };
